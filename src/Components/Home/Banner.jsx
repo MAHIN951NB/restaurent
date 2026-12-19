@@ -494,7 +494,7 @@ const Banner = () => {
     <section
       ref={containerRef}
       aria-label="Velvet Noir Scrollytelling Experience"
-      className="relative -z-10 h-[400vh] w-full bg-[#050505]"
+      className="relative  h-[400vh] w-full bg-[#050505]"
     >
       {/* Preloading Experience Overlay */}
       <AnimatePresence>

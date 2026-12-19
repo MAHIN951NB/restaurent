@@ -18,7 +18,7 @@ const Navbar = () => {
     }
     return (
         <>
-            <div className='rounded-3xl px-1 sm:px-2 sm:border-x '>
+            <div className='rounded-3xl px-1 sm:px-2 sm:border-x border-white '>
                 <div className=' text-white capitalize rounded-2xl border-0 flex justify-between items-center px-1 sm:px-2 text-xs sm:text-sm md:text-base '>
                     <div className='text-2xl max-[1050px]:text-xl hidden sm:flex gap-2 sm:gap-4 md:gap-8'>
                         <NavLink>Home</NavLink>
