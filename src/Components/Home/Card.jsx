@@ -2,7 +2,7 @@ import React from 'react';
 
 const Card = () => {
   return (
-    <div className="w-full min-h-screen bg-[#C6A27E] py-16 px-4">
+    <div className="w-full  bg-[#C6A27E] py-16 px-4">
 
       <div className="flex justify-center flex-wrap w-full bg-red-400">
 
