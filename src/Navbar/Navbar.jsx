@@ -39,13 +39,13 @@ const Navbar = () => {
     return (
         <>
             <div
-                className={`rounded-3xl bg-black px-1 transition-all duration-300 sm:px-2 sm:border-x border-white ${
+                className={`select-none montecarlo-regular text-gold border-walnut espresso px-1 transition-all duration-300 sm:px-2 ${
                     visible
                         ? 'opacity-100 translate-y-0 pointer-events-auto'
                         : 'opacity-0 -translate-y-full pointer-events-none'
                 }`}
             >
-                <div className='text-white capitalize rounded-2xl border-0 flex justify-between items-center px-1 sm:px-2 text-xs sm:text-sm md:text-base'>
+                <div className='capitalize  border-0 flex justify-between items-center px-1 sm:px-2 text-xs sm:text-sm md:text-base'>
                     <div className='text-2xl max-[1050px]:text-xl hidden sm:flex gap-2 sm:gap-4 md:gap-8'>
                         <NavLink>Home</NavLink>
                         <NavLink>Categories</NavLink>
@@ -68,7 +68,7 @@ const Navbar = () => {
                     </div>
                     <div className='hidden sm:flex items-center gap-2 sm:gap-4 md:gap-8 text-2xl max-[1050px]:text-xl'>
                         <NavLink>avatar</NavLink>
-                        <button className='bg-amber-100 text-black px-1 border-0 rounded-[5px] capitalize font-bold cursor-pointer'>logout</button>
+                        <button className='btn-outline'>logout</button>
                         <NavLink>about</NavLink>
                     </div>
                 </div>

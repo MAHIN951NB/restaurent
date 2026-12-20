@@ -1,15 +1,22 @@
-import React from 'react';
+import React, { use } from 'react';
 
-const BigImage = () => {
+const BigImage = ({data}) => {
+    const newdata = use(data)
+    const image_big = newdata[6].image
+    const image_big2 = newdata[5].image
     return (
-        <div className="relative w-full  overflow-hidden rounded-2xl select-none">
-
-        
-            <img
-                src="https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=2000&q=90"
+        <div className="border-gold  relative overflow-hidden rounded-2xl select-none w-[80%] m-auto group">   
+                    <img
+                src={image_big}
                 alt="Luxury perfume collection"
-                className="absolute inset-0 w-full h-full object-cover"
-            />
+                className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1700 ease-in-out group-hover:opacity-0"
+                />
+
+                <img
+                src={image_big2}
+                alt="Alternative image"
+              className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-1700 ease-in-out group-hover:opacity-100"
+                />
 
             {/* Dark Overlay */}
         

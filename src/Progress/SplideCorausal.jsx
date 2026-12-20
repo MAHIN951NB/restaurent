@@ -1,16 +1,14 @@
 import { Splide, SplideSlide } from '@splidejs/react-splide';
 import '@splidejs/react-splide/css';
+import { use } from 'react';
 
 
 
-const slides = [
-  { id: 1, label: 'Dish 01', img: '/gothicc.png' },
-  { id: 2, label: 'Dish 02', img:'/gothicc.png' },
-  { id: 3, label: 'Dish 03', img: '/food.jpg' },
-  { id: 4, label: 'Dish 04', img: '/food.jpg' },
-];
 
-export default function FoodCarousel() {
+export default function FoodCarousel({data}) {
+  const slides = use(data)
+
+
   return (
     <Splide
       aria-label="Featured Dishes"
@@ -28,7 +26,7 @@ export default function FoodCarousel() {
       {slides.map((slide) => (
         <SplideSlide key={slide.id}>
           <img
-            src={slide.img}
+            src={slide.image}
             alt={slide.label}
             className="h-64 w-full object-cover"
           />

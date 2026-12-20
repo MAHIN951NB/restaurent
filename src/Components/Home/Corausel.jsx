@@ -1,11 +1,11 @@
 import React from 'react';
 import FoodCarousel from '../../Progress/SplideCorausal';
 
-const Corausel = () => {
+const Corausel = ({data}) => {
     return (
-        <div className='w-[80%] bg-red-400 m-auto'>
-            ss
-            <FoodCarousel></FoodCarousel>
+        <div className='w-[80%] m-auto'>
+        
+            <FoodCarousel data={data}></FoodCarousel>
         </div>
     );
 };
