@@ -31,7 +31,7 @@ const Sidebar = () => {
     };
 
     return (
-        <aside className="w-full min-h-screen bg-white border-r p-4">
+        <aside className="w-full border-b md:border-b-0 md:border-r md:h-full md:overflow-y-auto p-4">
 
             <h2 className="text-xl font-bold mb-6">
                 Categories

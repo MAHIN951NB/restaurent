@@ -6,18 +6,18 @@ import { useLoaderData } from 'react-router';
 const Categories = () => {
     const {categoriesPromise} = useLoaderData()
     const  data = use(categoriesPromise)
-    console.log(data)
+
     return (
         <>
           <div className='mt-20 select-none'>
-             <main className='grid grid-cols-5'>
+             <main className='grid grid-cols-1 md:grid-cols-5 items-start'>
 
-                <aside className='bg-red-400'>
+                <aside className='bg-red-400 md:col-span-1 md:sticky md:top-20 md:h-[calc(100vh-5rem)]'>
                     <Sidebar></Sidebar>
                 </aside>
 
-                <section className='col-span-4 bg-amber-400'>
-                    <Main></Main>
+                <section className='md:col-span-4 mocha min-h-screen'>
+                    <Main data={data}></Main>
                 </section>
             </main>
            </div>
