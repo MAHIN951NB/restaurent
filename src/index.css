@@ -1,38 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Mea+Culpa&display=swap');
 @import "tailwindcss";
 @plugin "daisyui";
-@import url('https://fonts.googleapis.com/css2?family=Playwrite+FR+Trad+Guides&display=swap');
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+
+.mea-culpa-regular {
+  font-family: "Mea Culpa", cursive;
+  font-weight: 400;
+  font-size: 80px;
+  font-style: normal;
+}
 
 
 
 @custom-variant dark (&:is(.dark *));
-
-
-.aa {
-  font-family: "Playwrite FR Trad Guides", cursive;
-  font-weight: 400;
-  font-style: normal;
-}
-
-
-.playfairregular {
-  font-family: "Playfair Display", serif;
-  font-weight: 400;
-  font-style: normal;
-}
-
-.playfairmedium {
-  font-family: "Playfair Display", serif;
-  font-weight: 500;
-  font-style: normal;
-}
-
-.playfairsemibold {
-  font-family: "Playfair Display", serif;
-  font-weight: 600;
-  font-style: normal;
-} */
 
 /* ---------- Background classes ---------- */
 .espresso { background: #1a110c; }
@@ -108,8 +89,6 @@
 
 
 @theme inline {
-  --font-heading: var(--font-sans);
-  --font-sans: 'Geist Variable', sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -225,8 +204,5 @@
   }
   body {
     @apply bg-background text-foreground;
-  }
-  html {
-    @apply font-sans;
   }
 }

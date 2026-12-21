@@ -48,7 +48,7 @@ const Navbar = () => {
                 <div className='capitalize  border-0 flex justify-between items-center px-1 sm:px-2 text-xs sm:text-sm md:text-base'>
                     <div className='text-2xl max-[1050px]:text-xl hidden sm:flex gap-2 sm:gap-4 md:gap-8'>
                         <NavLink>Home</NavLink>
-                        <NavLink>Categories</NavLink>
+                        <NavLink to={'/home/categories'}>Categories</NavLink>
                         <NavLink>Menu</NavLink>
                     </div>
                     <div className='flex items-center flex-col mx-auto sm:mx-0'>
