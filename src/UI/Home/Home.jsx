@@ -17,7 +17,7 @@ const Home = () => {
             <div className='select-none '>
                 <Suspense>
                     <Banner></Banner>
-                    <div>
+                    <div >
                         <p className='mea-culpa-regular text-3xl mt-20 text-center'>Bites & Bliss</p>
                         <div  className="w-[80%] m-auto flex py-20 flex-wrap justify-center gap-x-6 gap-y-6">
                             <Card data={data}></Card>

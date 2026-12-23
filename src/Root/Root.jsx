@@ -1,9 +1,16 @@
+import { useEffect } from 'react';
 import Navbar from '../Navbar/Navbar';
-import { Outlet } from 'react-router';
+import { Outlet, useLocation } from 'react-router';
 import { ScrollProgress } from '../Progress/Progress';
 import Footer from '../Footer.jsx/Footer';
 
 const Root = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+
   return (
     <div className='flex flex-col min-h-screen w-full'>
 
@@ -13,7 +20,7 @@ const Root = () => {
         <Navbar />
       </header>
 
-      <main className='flex-1 w-full'>
+      <main className='flex-1  w-full'>
         <Outlet />
       </main>
 

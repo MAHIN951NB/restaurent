@@ -1,11 +1,12 @@
 import React from 'react';
-import { Search } from 'lucide-react';
+import { Link } from 'react-router';
+import DropdownMenu from '../../Progress/DropdownMenu';
 
-const Main = ({ data }) => {
+const Main = ({ data, allData }) => {
     return (
         <div className="mocha min-h-screen w-full px-5 py-8 sm:px-8 lg:px-10">
-            {/* Header & Top-Right Search Input */}
-            <div className="mb-8 flex flex-col gap-5 border-b border-[#3d2a1f] pb-6 md:flex-row md:items-end md:justify-between">
+            {/* Header */}
+            <div className="mb-8 border-b border-[#3d2a1f] pb-6 flex justify-between">
                 <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.25em] text-gold">
                         Culinary Collection
@@ -17,23 +18,13 @@ const Main = ({ data }) => {
                         Handcrafted dishes, signature grills, and refreshing pairings prepared fresh to order.
                     </p>
                 </div>
-
-                <div className="w-full md:w-80">
-                    <div className="relative flex items-center">
-                        <Search className="pointer-events-none absolute left-4 h-4 w-4 text-gold" />
-                        <input
-                            type="text"
-                            placeholder="What are you looking for?"
-                            className="w-full rounded-full border border-[#3d2a1f] bg-[#1a110c] py-3 pl-11 pr-4 text-sm text-cream placeholder-[#8f7b69] shadow-sm outline-none transition-all duration-200 focus:border-[#c9a063] focus:ring-2 focus:ring-[#c9a063]/20"
-                        />
-                    </div>
-                </div>
+                <div className='select-none '><DropdownMenu data={allData || data}></DropdownMenu></div>
             </div>
 
             {/* Responsive Menu Cards Grid */}
-            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div  className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {data.map((list) => (
-                    <div
+                    <Link to={`/home/categories/details/${list._id}`}
                         key={list._id}
                         className="group flex flex-col overflow-hidden rounded-2xl border border-[#3d2a1f] bg-[#1a110c] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-[#c9a063]/70 hover:shadow-[0_12px_30px_rgba(0,0,0,0.45)]"
                     >
@@ -81,7 +72,7 @@ const Main = ({ data }) => {
                                 </span>
                             </div>
                         </div>
-                    </div>
+                    </Link>
                 ))}
             </div>
         </div>
