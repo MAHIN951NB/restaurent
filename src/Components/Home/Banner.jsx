@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  AnimatePresence,
   motion,
   useMotionValueEvent,
   useScroll,
@@ -496,43 +495,6 @@ const Banner = () => {
       aria-label="Velvet Noir Scrollytelling Experience"
       className="relative  h-[400vh] w-full bg-[#050505]"
     >
-      {/* Preloading Experience Overlay */}
-      <AnimatePresence>
-        {!isReady && (
-          <motion.div
-            key="sequence-loader"
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }}
-            className="fixed inset-0 z-40 flex flex-col items-center justify-center bg-[#050505] px-6"
-          >
-            <div className="relative flex h-16 w-16 items-center justify-center">
-              <div className="absolute inset-0 rounded-full border border-white/10" />
-              <div className="h-16 w-16 animate-spin rounded-full border-2 border-transparent border-t-white/80" />
-              <span className="text-[11px] font-medium tabular-nums tracking-wider text-white/80">
-                {loadProgress}%
-              </span>
-            </div>
-
-            <p className="mt-6 text-xs font-medium uppercase tracking-[0.3em] text-white/60">
-              Preparing Velvet Noir
-            </p>
-
-            <div className="mt-4 h-[2px] w-56 overflow-hidden rounded-full bg-white/10">
-              <motion.div
-                className="h-full bg-white/85"
-                initial={{ width: '0%' }}
-                animate={{ width: `${loadProgress}%` }}
-                transition={{ ease: 'easeOut', duration: 0.2 }}
-              />
-            </div>
-
-            <p className="mt-3 text-[11px] tabular-nums tracking-widest text-white/40">
-              {loadedCount} / {FRAME_COUNT} FRAMES
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       {/* Sticky Full-Viewport Canvas Stage */}
       <div
         ref={stickyRef}

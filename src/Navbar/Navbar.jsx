@@ -13,7 +13,7 @@ const Navbar = () => {
     const lastScrollYRef = useRef(0);
     const { pathname } = useLocation();
     const isCategoriesPage = pathname.includes('/categories');
-    const {user,logout, cart = []} = useContext(contextprovider)
+    const {user, loading, logout, cart = []} = useContext(contextprovider)
 
     useEffect(() => {
         if (isCategoriesPage) {
@@ -61,6 +61,7 @@ const Navbar = () => {
                     <div className='text-base md:text-xl lg:text-2xl hidden sm:flex gap-2 sm:gap-3 md:gap-6 lg:gap-8'>
                         <NavLink to={'/home'}>Home</NavLink>
                         <NavLink to={'/home/categories'}>Categories</NavLink>
+                        {!loading && user && <NavLink to={'/home/dashboard'}>Dashboard</NavLink>}
                         <NavLink>Menu</NavLink>
                     </div>
                     <div className='flex items-center flex-col mx-auto sm:mx-0 shrink-0'>
@@ -89,24 +90,33 @@ const Navbar = () => {
                                 {cart.length}
                             </span>
                         </Link>
-                        <div
-                            className='avatar'
-                            title={user?.displayName || user?.email || 'Guest'}
-                        >
-                            <div className='flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-[#c9a063]/60 bg-[#241711] text-gold'>
-                                {user?.photoURL ? (
-                                    <img
-                                        src={user.photoURL}
-                                        alt={user.displayName || 'User avatar'}
-                                        referrerPolicy='no-referrer'
-                                        className='h-full w-full object-cover'
-                                    />
-                                ) : (
-                                    <User className='h-5 w-5' />
-                                )}
-                            </div>
-                        </div>
-                        {user ? <Link onClick={logout} to={'/signin'} className='btn-outline'>logout</Link> : <Link to={'/signin'} className='btn-outline'>signin</Link>}
+                        {loading ? (
+                            <>
+                                <div className='h-9 w-9 animate-pulse rounded-full border border-[#3d2a1f] bg-[#241711]' />
+                                <div className='h-8 w-20 animate-pulse rounded-full border border-[#3d2a1f] bg-[#241711]' />
+                            </>
+                        ) : (
+                            <>
+                                <div
+                                    className='avatar'
+                                    title={user?.displayName || user?.email || 'Guest'}
+                                >
+                                    <div className='flex h-9 w-9 items-center justify-center overflow-hidden rounded-full border border-[#c9a063]/60 bg-[#241711] text-gold'>
+                                        {user?.photoURL ? (
+                                            <img
+                                                src={user.photoURL}
+                                                alt={user.displayName || 'User avatar'}
+                                                referrerPolicy='no-referrer'
+                                                className='h-full w-full object-cover'
+                                            />
+                                        ) : (
+                                            <User className='h-5 w-5' />
+                                        )}
+                                    </div>
+                                </div>
+                                {user ? <Link onClick={logout} to={'/signin'} className='btn-outline'>logout</Link> : <Link to={'/signin'} className='btn-outline'>signin</Link>}
+                            </>
+                        )}
                         <NavLink>about</NavLink>
                     </div>
                 </div>

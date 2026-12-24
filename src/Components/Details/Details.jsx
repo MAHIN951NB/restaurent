@@ -12,6 +12,7 @@ import {
     UtensilsCrossed,
 } from 'lucide-react';
 import { contextprovider } from '../../Auth/AuthContext';
+import Review from './Review';
 
 const Details = () => {
     const { cart, setCart } = useContext(contextprovider);
@@ -210,6 +211,9 @@ const Details = () => {
                         </div>
                     </div>
                 </div>
+
+                {/* Product Reviews */}
+                <Review productId={product?._id} />
             </div>
         </div>
     );

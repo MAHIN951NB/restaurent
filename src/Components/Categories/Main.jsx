@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
+import { motion } from 'motion/react';
 import DropdownMenu from '../../Progress/DropdownMenu';
 
 const Main = ({ data, allData }) => {
@@ -22,12 +23,23 @@ const Main = ({ data, allData }) => {
             </div>
 
             {/* Responsive Menu Cards Grid */}
-            <div  className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-                {data.map((list) => (
-                    <Link to={`/home/categories/details/${list._id}`}
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {data.map((list, idx) => (
+                    <motion.div
                         key={list._id}
-                        className="group flex flex-col overflow-hidden rounded-2xl border border-[#3d2a1f] bg-[#1a110c] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-[#c9a063]/70 hover:shadow-[0_12px_30px_rgba(0,0,0,0.45)]"
+                        layout
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{
+                            duration: 0.35,
+                            delay: Math.min(idx * 0.04, 0.28),
+                            ease: [0.22, 1, 0.36, 1],
+                        }}
                     >
+                        <Link
+                            to={`/home/categories/details/${list._id}`}
+                            className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#3d2a1f] bg-[#1a110c] shadow-lg transition-all duration-300 hover:-translate-y-1 hover:border-[#c9a063]/70 hover:shadow-[0_12px_30px_rgba(0,0,0,0.45)]"
+                        >
                         {/* Image */}
                         <div className="relative h-52 w-full overflow-hidden bg-[#2e1e16]">
                             <img
@@ -72,7 +84,8 @@ const Main = ({ data, allData }) => {
                                 </span>
                             </div>
                         </div>
-                    </Link>
+                        </Link>
+                    </motion.div>
                 ))}
             </div>
         </div>

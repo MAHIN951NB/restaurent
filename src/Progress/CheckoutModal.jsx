@@ -10,6 +10,7 @@ import {
     User,
     X,
 } from 'lucide-react';
+import { format } from 'date-fns';
 import { contextprovider } from '../Auth/AuthContext';
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -21,7 +22,7 @@ const CheckoutModal = ({
     cart = [],
     onOrderPlaced,
 }) => {
-    const { user } = useContext(contextprovider);
+    const { user, setOrders } = useContext(contextprovider);
     const isGoogleUser = Boolean(
         user?.providerData?.some((provider) => provider.providerId === 'google.com')
     );
@@ -117,6 +118,7 @@ const CheckoutModal = ({
             deliveryArea,
             paymentMethod,
             address: trimmedAddress,
+            date: format(new Date(), 'yyyy-MM-dd HH:mm:ss'),
             productId: productIds.length === 1 ? productIds[0] : productIds,
             items: cart.map(({ _id, ...rest }) => ({
                 ...rest,
@@ -139,6 +141,12 @@ const CheckoutModal = ({
             if (!response.ok) {
                 throw new Error('Failed to place order. Please try again.');
             }
+
+            const result = await response.json().catch(() => ({}));
+            setOrders((prevOrders) => [
+                { ...orderData, _id: result?.insertedId || Date.now().toString() },
+                ...prevOrders,
+            ]);
 
             setOrderSuccess(true);
             setTimeout(() => {

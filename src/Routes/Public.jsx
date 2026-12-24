@@ -8,6 +8,8 @@ import Registration from '../Validation/Registration';
 import Details from '../Components/Details/Details';
 import Filter from '../Components/Categories/Filter';
 import Cart from '../Components/Cart/Cart';
+import Private from './Private';
+import Dashboard from '../UI/Dashboard/Dashboard';
 
 export const router = createBrowserRouter([
   {
@@ -29,7 +31,8 @@ export const router = createBrowserRouter([
             fetch('http://localhost:3000/categories').then((res) => res.json()),
           ]).then(([filteredData, allData]) => ({ filteredData, allData })),
       },
-      { path: 'cart', Component: Cart }
+      { path: 'cart', Component: Cart },
+      { path: 'dashboard', element: <Private><Dashboard /></Private> }
     ]
   },
   { path: '/signin', Component: Login },
